@@ -1,4 +1,7 @@
 # RustDesk API Web
+
+[English](README.md)
+
 # 基于 Vue3 + Element Plus 的后台, 适用于 [RustDesk API](https://github.com/lejianwen/rustdesk-api)
 
 <a href="https://github.com/vuejs/vue-next">
