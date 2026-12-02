@@ -31,8 +31,7 @@ function matchLang (lang) {
 const defaultLang = matchLang(localStorage.getItem('lang'))
   || [...(navigator.languages || []), navigator.language].map(matchLang).find(l => l)
   || 'en'
-export const useAppStore = defineStore({
-  id: 'App',
+export const useAppStore = defineStore('App', {
   state: () => ({
     setting: {
       title: 'Rustdesk API Admin',
