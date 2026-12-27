@@ -33,12 +33,22 @@ export function b64_to_utf8 (str) {
   return decodeURIComponent(escape(window.atob(str)))
 }
 
+// Spreadsheets run cells starting with these characters as formulas, and devices choose some of
+// the exported values themselves. A leading quote makes the cell plain text.
+const csvCell = (value) => {
+  let text = String(value ?? '')
+  if (typeof value !== 'number' && /^[\s\u0000]*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]|^[\t\r\n]/.test(text)) {
+    text = `'${text}`
+  }
+  return `"${text.replaceAll('"', '""')}"`
+}
+
 export function jsonToCsv (data) {
   let csv = ''
   let keys = Object.keys(data[0])
   csv += keys.join(',') + '\n'
   data.forEach(row => {
-    csv += keys.map(key => `"${row[key].toString().replaceAll('"', '""')}"`).join(',') + '\n'
+    csv += keys.map(key => csvCell(row[key])).join(',') + '\n'
   })
   return new Blob([csv], { type: 'text/csv' })
 }

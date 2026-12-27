@@ -59,8 +59,10 @@
         <el-form-item label="ClientSecret" prop="client_secret">
           <el-input
               v-model="formData.client_secret"
-              :type="formData.id ? 'password' : 'text'"
-              :show-password="!formData.id"
+              type="password"
+              show-password
+              autocomplete="new-password"
+              :placeholder="formData.id ? T('SecretUnchanged') : ''"
           >
           </el-input>
         </el-form-item>
@@ -184,7 +186,13 @@
   })
   const rules = {
     client_id: [{ required: true, message: T('ParamRequired', { param: 'client_id' }), trigger: 'blur' }],
-    client_secret: [{ required: true, message: T('ParamRequired', { param: 'client_secret' }), trigger: 'blur' }],
+    client_secret: [{
+      validator: (rule, value, callback) => {
+        // the server never sends the stored secret back; empty keeps it
+        callback(value || formData.id ? undefined : new Error(T('ParamRequired', { param: 'client_secret' })))
+      },
+      trigger: 'blur',
+    }],
     // redirect_url: [{ required: true, message: T('ParamRequired', { param: 'redirect_url' }), trigger: 'blur' }],
     oauth_type: [{ required: true, message: T('ParamRequired', { param: 'oauth_type' }), trigger: 'blur' }],
     issuer: [{ required: true, message: T('ParamRequired', { param: 'issuer' }), trigger: 'blur' }],
@@ -215,7 +223,7 @@
     formData.oauth_type = row.oauth_type
     formData.issuer = row.issuer
     formData.client_id = row.client_id
-    formData.client_secret = row.client_secret
+    formData.client_secret = ''
     // formData.redirect_url = row.redirect_url || defaultRedirect()
     formData.scopes = row.scopes
     formData.auto_register = row.auto_register

@@ -295,6 +295,21 @@
   "FixedPassword": {
     "One": "Fixed Password"
   },
+  "ShareOnceNote": {
+    "One": "Anyone with the link can read this password until the link expires. Use the one-time password shown on the device."
+  },
+  "ShareFixedWarning": {
+    "One": "Anyone with the link can read this password and keep using it after the link expires, until you change it on the device. A one-time password is safer."
+  },
+  "SecretUnchanged": {
+    "One": "Saved. Leave empty to keep it"
+  },
+  "InvalidDeviceId": {
+    "One": "This is not a valid device ID, so the link was not opened."
+  },
+  "ConnectToAddress": {
+    "One": "This is an address, not a plain device ID: {id}. It can connect you through another server. Continue only if you recognise it."
+  },
   "FixedPasswordWarning": {
     "One": "Fixed passwords may be leaked, so please use them with caution and use one-time passwords is recommended"
   },
