@@ -5,6 +5,17 @@ import { formatTime } from '@/utils/time'
 import { T } from '@/utils/i18n'
 import { downBlob, jsonToCsv } from '@/utils/file'
 
+// Clients report this without signing in, so one malformed row must not break the list.
+const parseFileInfo = (info) => {
+  let files
+  try {
+    files = JSON.parse(info)?.files
+  } catch (_) {
+    // shown without file details
+  }
+  return { files: Array.isArray(files) ? files.filter(f => Array.isArray(f)) : [] }
+}
+
 export function useRepositories () {
   const listRes = reactive({
     list: [], total: 0, loading: false,
@@ -112,7 +123,7 @@ export function useFileRepositories () {
     listRes.loading = false
     if (res) {
       listRes.list = res.data.list.map(item => {
-        item.info = item.info ? JSON.parse(item.info) : '-'
+        item.info = parseFileInfo(item.info)
         return item
       })
       listRes.total = res.data.total

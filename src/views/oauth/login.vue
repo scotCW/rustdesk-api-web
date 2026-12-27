@@ -2,12 +2,16 @@
   <div class="oauth">
     <el-card class="card">
       <h2>{{ T('OauthLogining') }}</h2>
+      <p class="warning">{{ T('OauthDeviceWarning') }}</p>
       <el-form class="info" label-width="100px">
         <el-form-item :label="T('Device')">
           <div class="impt">{{ oauthInfo.device_name }}</div>
         </el-form-item>
         <el-form-item label="ID">
           <div class="impt">{{ oauthInfo.id }}</div>
+        </el-form-item>
+        <el-form-item :label="'IP'">
+          <div class="impt">{{ oauthInfo.ip }}</div>
         </el-form-item>
         <el-form-item label-width="0">
           <el-button style="width: 100%" v-if="!resStatus" type="success" size="large" @click="toConfirm">{{ T('ConfirmOauth') }}</el-button>
@@ -87,7 +91,13 @@
       }
     }
 
+    .warning {
+      line-height: 1.5;
+      color: #f0c78a;
+    }
+
     .impt {
+      overflow-wrap: anywhere;
       font-weight: bold;
       font-size: 20px;
     }

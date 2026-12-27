@@ -1,9 +1,9 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
 import { current, login } from '@/api/user'
-import { setToken, removeToken, setCode, removeCode } from '@/utils/auth'
+import { getToken, setToken, removeToken, setCode, removeCode } from '@/utils/auth'
 import { useRouteStore } from '@/store/router'
 import { useAppStore } from '@/store/app'
-import { oidcAuth, oidcQuery } from '@/api/login'
+import { oidcAuth, oidcQuery, logout } from '@/api/login'
 
 export const useUserStore = defineStore('user', {
   state: () => ({
@@ -18,10 +18,15 @@ export const useUserStore = defineStore('user', {
 
   actions: {
     logout () {
+      const token = this.token || getToken()
+      if (token) {
+        logout(token)
+      }
       removeToken()
       removeCode()
       this.$patch({
         name: '',
+        token: '',
         role: {},
       })
     },
@@ -41,7 +46,6 @@ export const useUserStore = defineStore('user', {
 
     async login (form) {
       const res = await login(form).catch(e => e)
-      console.log('login', res)
       if (!res.code) {
         useAppStore().loadConfig()
         const userData = res.data

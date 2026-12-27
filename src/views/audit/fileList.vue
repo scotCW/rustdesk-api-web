@@ -56,7 +56,7 @@
               </el-button>
             </template>
             <div v-else>
-              {{ sizeFormat(row.info.files[0][1]) }}
+              {{ row.info.files.length ? sizeFormat(row.info.files[0][1]) : '-' }}
             </div>
 
           </template>

@@ -179,6 +179,9 @@
   "OauthLogining": {
     "One": "You are authorizing the login"
   },
+  "OauthDeviceWarning": {
+    "One": "This gives the device below access to your account. Only continue if you just started this sign-in yourself. If someone sent you a link, close this page."
+  },
   "OauthCloseNote": {
     "One": "If it is not authorized by you, please close the page directly"
   },

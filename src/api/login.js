@@ -7,6 +7,16 @@ export function loginOptions () {
   })
 }
 
+// Revokes the token on the server. Best effort: signing out must also work when the server
+// can't be reached or the token has already expired, so this skips the shared error handling.
+export function logout (token) {
+  return fetch(`${import.meta.env.VITE_SERVER_API}/logout`, {
+    method: 'POST',
+    headers: { 'api-token': token },
+    keepalive: true,
+  }).catch(_ => false)
+}
+
 export function oidcAuth (data) {
   return request({
     url: '/oidc/auth',
