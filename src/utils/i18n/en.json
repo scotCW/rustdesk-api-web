@@ -1,4 +1,13 @@
 {
+  "NoDataToExport": {
+    "One": "There is nothing to export"
+  },
+  "CsvInvalid": {
+    "One": "Nothing was imported. Check line {line}: {field}"
+  },
+  "CsvPartlyImported": {
+    "One": "{failed} of {total} devices could not be imported"
+  },
   "Login": {
     "One": "Login"
   },

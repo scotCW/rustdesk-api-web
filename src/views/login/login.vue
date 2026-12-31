@@ -98,7 +98,9 @@
 
   const loadCaptcha = async () => {
     const captchaRes = await captcha().catch(_ => false)
-    console.log(captchaRes)
+    if (!captchaRes) {
+      return
+    }
     captchaCode.value = captchaRes.data.captcha
     form.captcha_id = captchaRes.data.captcha.id
   }
@@ -127,12 +129,12 @@
 
   const allowRegister = ref(false)
   const disablePwd = ref(false)
-  const loadLoginOptions = async () => {
+  const loadLoginOptions = async (autoLogin = true) => {
     try {
       const res = await loginOptions().catch(_ => false)
       if (!res || !res.data) return console.error('No valid response received')
       res.data.ops.map(option => (options.push({ name: option }))) // 创建新的对象数组
-      if (res.data.auto_oidc) {
+      if (res.data.auto_oidc && autoLogin) {
         // 如果有自动OIDC登录选项，直接调用第一个
         handleOIDCLogin(res.data.ops[0])
       }
@@ -156,6 +158,10 @@
         removeCode()
         ElMessage.success(T('LoginSuccess'))
         router.push({ path: redirect || '/', replace: true })
+      } else {
+        // Let the user choose again. Don't restart the automatic sign-in: it could fail forever.
+        removeCode()
+        loadLoginOptions(false)
       }
     } else {
       // 如果code不存在, 现实登陆页面

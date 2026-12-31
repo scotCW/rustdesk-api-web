@@ -65,7 +65,11 @@
   watch(() => props.id, () => {
     init()
   })
+  // Counts up whenever the form is reset, so that late answers can be recognised.
+  let request = 0
   const init = () => {
+    request++
+    loading.value = false
     formData.id = props.id
     formData.hash = props.hash
     formData.password = ''
@@ -83,7 +87,6 @@
     { label: T('Months', { param: 1 }, 1), value: 2592000 },
   ])
   const cancel = () => {
-    loading.value = false
     emits('cancel')
     init()
   }
@@ -93,7 +96,12 @@
       return
     }
     loading.value = true
+    const current = ++request
     const res = await shareByWebClient({ ...formData }).catch(_ => false)
+    if (current !== request) {
+      // the form now belongs to another device, or was closed
+      return
+    }
     if (res) {
       link.value = getV2ShareUrl(res.data.share_token)
       emits('success')

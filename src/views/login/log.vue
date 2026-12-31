@@ -64,7 +64,6 @@
   import { useRepositories } from '@/views/login/log.js'
   import { T } from '@/utils/i18n'
   import { list } from '@/api/peer'
-  import { downBlob, jsonToCsv } from '@/utils/file'
 
   const { allUsers, getAllUsers } = loadAllUsers()
   getAllUsers()

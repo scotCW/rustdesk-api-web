@@ -1,4 +1,13 @@
 {
+  "NoDataToExport": {
+    "One": "Aucune donnée à exporter"
+  },
+  "CsvInvalid": {
+    "One": "Rien n'a été importé. Vérifiez la ligne {line} : {field}"
+  },
+  "CsvPartlyImported": {
+    "One": "{failed} appareils sur {total} n'ont pas pu être importés"
+  },
   "Login": {
     "One": "Connexion"
   },

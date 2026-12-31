@@ -237,7 +237,7 @@
   import { toWebClientLink } from '@/utils/webclient'
   import { T } from '@/utils/i18n'
   import { timeAgo } from '@/utils/time'
-  import { jsonToCsv, downBlob } from '@/utils/file'
+  import { exportCsv, parsePeersCsv } from '@/utils/csv'
   import { loadAllUsers } from '@/global'
   import { useAppStore } from '@/store/app'
   import { connectByClient } from '@/utils/peer'
@@ -394,60 +394,41 @@
     q.page = 1
     const res = await list(q).catch(_ => false)
     if (res) {
-      const data = res.data.list.map(item => {
+      const data = (res.data.list || []).map(item => {
         item.last_online_time = item.last_online_time ? new Date(item.last_online_time * 1000).toLocaleString() : '-'
         delete item.user_id
         delete item.user
         return item
       })
-      const csv = jsonToCsv(data)
-      downBlob(csv, 'peers.csv')
+      exportCsv(data, 'peers.csv')
     }
   }
 
   const showImport = ref(false)
-  const canKeys = ['id', 'cpu', 'hostname', 'memory', 'os', 'username', 'uuid', 'version', 'group_id']
   const parseCsv = (file) => {
-    const reader = new FileReader()
-    reader.onload = async (e) => {
-      const data = e.target.result
-      console.log(data)
-      //组装数据
-      const rows = data.split('\n')
-      const keys = rows[0].split(',')
-      console.log(keys, rows.slice(1).map(row => row.split(',')))
-      const values = rows.slice(1).map(row => {
-        const obj = {}
-        row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).forEach((v, i) => {
-          //去掉两边的"
-          obj[keys[i]] = v.trim().replace(/^"|"$/g, '')
-        })
-        return obj
-      }).filter(item => item.id)
-      // console.log(values)
-      //移除不需要的key
-      values.forEach(item => {
-        item.group_id = parseInt(item.group_id)
-        Object.keys(item).forEach(key => {
-          if (!canKeys.includes(key)) {
-            delete item[key]
-          }
-        })
-      })
-      console.log(values)
-      const pa = []
-      values.map(item => {
-        pa.push(create(item))
-      })
-      const res = await Promise.all(pa).catch(_ => false)
-      if (res) {
-        ElMessage.success(T('OperationSuccess'))
-        getList()
-      }
-
+    importPeers(file)
+    return false // this page reads the file itself; el-upload must not send it
+  }
+  const importPeers = async (file) => {
+    const { peers, error } = parsePeersCsv(await file.text())
+    if (error) {
+      ElMessage.error({ message: T('CsvInvalid', error), duration: 8000 })
+      return
     }
-    reader.readAsText(file)
-    return false
+    let failed = 0
+    for (const peer of peers) {
+      const ok = await create(peer).catch(_ => false)
+      if (!ok) {
+        failed++
+      }
+    }
+    if (failed) {
+      ElMessage.error({ message: T('CsvPartlyImported', { failed, total: peers.length }), duration: 8000 })
+    } else {
+      ElMessage.success(T('OperationSuccess'))
+      showImport.value = false
+    }
+    getList()
   }
   const toImport = () => {
     ElMessage.warning('暂未实现')

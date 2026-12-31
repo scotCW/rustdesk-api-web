@@ -146,8 +146,9 @@
         </el-form-item>
       </el-form>
     </el-dialog>
-    <el-dialog v-model="shareToWebClientVisible" width="900" :close-on-click-modal="false">
-      <shareByWebClient :id="shareToWebClientForm.id"
+    <el-dialog v-model="shareToWebClientVisible" width="900" :close-on-click-modal="false" destroy-on-close>
+      <shareByWebClient :key="shareToWebClientForm.opened"
+                        :id="shareToWebClientForm.id"
                         :hash="shareToWebClientForm.hash"
                         @cancel="shareToWebClientVisible=false"
                         @success=""/>
@@ -223,10 +224,12 @@
   const shareToWebClientForm = reactive({
     id: '',
     hash: '',
+    opened: 0, // a new form each time, without the previous password and link
   })
   const toShowShare = (row) => {
     shareToWebClientForm.id = row.id
     shareToWebClientForm.hash = row.hash
+    shareToWebClientForm.opened++
     shareToWebClientVisible.value = true
   }
   const {

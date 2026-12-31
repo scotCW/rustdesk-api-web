@@ -1,4 +1,13 @@
 {
+  "NoDataToExport": {
+    "One": "Нет данных для экспорта"
+  },
+  "CsvInvalid": {
+    "One": "Ничего не импортировано. Проверьте строку {line}: {field}"
+  },
+  "CsvPartlyImported": {
+    "One": "Не удалось импортировать устройств: {failed} из {total}"
+  },
   "Login": {
     "One": "Вход"
   },

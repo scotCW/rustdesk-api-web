@@ -4,7 +4,7 @@ import { list as groups } from '@/api/group'
 import { useRouter } from 'vue-router'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import { T } from '@/utils/i18n'
-import { downBlob, jsonToCsv } from '@/utils/file'
+import { exportCsv } from '@/utils/csv'
 
 export function useRepositories () {
 
@@ -50,8 +50,7 @@ export function useRepositories () {
     q.page = 1
     const res = await list(q).catch(_ => false)
     if (res) {
-      const csv = jsonToCsv(res.data.list)
-      downBlob(csv, 'users.csv')
+      exportCsv(res.data.list, 'users.csv')
     }
   }
   return {

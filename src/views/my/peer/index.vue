@@ -185,7 +185,7 @@
   import { toWebClientLink } from '@/utils/webclient'
   import { T } from '@/utils/i18n'
   import { timeAgo } from '@/utils/time'
-  import { jsonToCsv, downBlob } from '@/utils/file'
+  import { exportCsv } from '@/utils/csv'
   import { useRepositories as useABRepositories } from '@/views/address_book/index'
   import { useAppStore } from '@/store/app'
   import { connectByClient } from '@/utils/peer'
@@ -290,14 +290,13 @@
     q.page = 1
     const res = await list(q).catch(_ => false)
     if (res) {
-      const data = res.data.list.map(item => {
+      const data = (res.data.list || []).map(item => {
         item.last_online_time = item.last_online_time ? new Date(item.last_online_time * 1000).toLocaleString() : '-'
         delete item.user_id
         delete item.user
         return item
       })
-      const csv = jsonToCsv(data)
-      downBlob(csv, 'peers.csv')
+      exportCsv(data, 'peers.csv')
     }
   }
 

@@ -1,4 +1,13 @@
 {
+  "NoDataToExport": {
+    "One": "沒有可匯出的資料"
+  },
+  "CsvInvalid": {
+    "One": "未匯入任何資料。請檢查第 {line} 行:{field}"
+  },
+  "CsvPartlyImported": {
+    "One": "{total} 台裝置中有 {failed} 台匯入失敗"
+  },
   "Login": {
     "One": "登入"
   },
